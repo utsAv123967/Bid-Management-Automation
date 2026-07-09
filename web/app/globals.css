@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 100% -5%, rgba(59, 91, 219, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 800px 600px at -5% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 50% 0%, rgba(254, 243, 199, 0.15) 0%, transparent 60%);
+}
+
+/* Navbar */
+.navbar {
+  @apply sticky top-0 z-50 flex items-center justify-between px-6 py-3 bg-navy text-white shadow-lg;
+  backdrop-filter: blur(12px);
+}
+
+.navbar-brand {
+  @apply flex items-center gap-3;
+}
+
+.navbar-logo {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-white text-sm font-bold;
+}
+
+.navbar-title {
+  @apply text-base font-bold tracking-tight leading-tight;
+}
+
+.navbar-subtitle {
+  @apply text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-light;
+}
+
+.navbar-badge {
+  @apply hidden sm:block rounded-md border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/60;
+}
+
+.navbar-links {
+  @apply flex items-center gap-1;
+}
+
+.navbar-link {
+  @apply rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white hover:bg-white/10;
+}
+
+.navbar-link.active {
+  @apply text-white bg-white/10;
+}
+
+/* Panel (cards) */
+.panel {
+  @apply rounded-2xl border border-line bg-paper shadow-panel;
+}
+
+.panel-hover {
+  @apply rounded-2xl border border-line bg-paper shadow-panel transition-all duration-200 hover:shadow-panel-hover hover:border-accent/30;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-accent-dark hover:shadow-glow active:scale-[0.98];
+}
+
+.btn-danger {
+  @apply inline-flex items-center gap-2 rounded-xl border-2 border-danger/30 bg-white px-5 py-2.5 text-sm font-bold text-danger transition-all duration-200 hover:bg-danger-light hover:border-danger active:scale-[0.98];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink/70 transition-all duration-200 hover:bg-canvas hover:text-ink active:scale-[0.98];
+}
+
+/* Badge */
+.badge {
+  @apply rounded-full border border-line bg-white/80 px-3 py-1 text-xs font-semibold text-ink/80;
+}
+
+/* Section header with icon */
+.section-header {
+  @apply flex items-center gap-3 mb-1;
+}
+
+.section-icon {
+  @apply flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent;
+}
+
+/* Empty state */
+.empty-state {
+  @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.empty-state-icon {
+  @apply flex h-16 w-16 items-center justify-center rounded-2xl bg-warm/60 text-amber-500 mb-5;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply rounded-lg bg-gradient-to-r from-canvas via-white to-canvas bg-[length:400%_100%] animate-shimmer;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-ink/10 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink/20;
+}
